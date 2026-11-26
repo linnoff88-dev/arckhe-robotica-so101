@@ -15,7 +15,7 @@ if [ "${1:-}" = "--voz" ]; then     # opcional: ouvir pelo microfone nos exercí
   .venv/bin/pip install -q -r requirements-voz.txt
   .venv/bin/python -c "import faster_whisper; print('faster-whisper ok')"
   command -v arecord >/dev/null || echo "falta o arecord: sudo apt install alsa-utils"
-  command -v piper >/dev/null || echo "sem piper: o robô só escreve, não fala (opcional)"
+  command -v piper >/dev/null || echo "sem piper: o robô só escreve, nêo fala (opcional)"
   exit 0
 fi
 
@@ -29,7 +29,7 @@ if [ ! -f vendor/menagerie/robotstudio_so101/so101.xml ]; then
   git -C vendor/menagerie sparse-checkout set robotstudio_so101
 fi
 
-# sem monitor (servidor, WSL): renderiza pela GPU com EGL; troque por osmesa se não houver GPU
+# sem monitor (servidor, WSL): renderiza pela GPU com EGL; troque por osmesa se nêo houver GPU
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
 .venv/bin/python -c "import mujoco; print('MuJoCo', mujoco.__version__, 'ok')"
 .venv/bin/python testes/rodar.py

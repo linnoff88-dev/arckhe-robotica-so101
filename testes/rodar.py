@@ -84,10 +84,10 @@ def _():
         mj.mj_kinematics(m, g.dk)
         erro = np.linalg.norm(g.dk.site_xpos[g.tcp] - alvo)
         ori = np.degrees(np.arccos(np.clip(-g.dk.site_xmat[g.tcp].reshape(3, 3)[2, 0], -1, 1)))
-        assert erro < 0.002 and ori < 3, f"r={r}: erro {erro * 1000:.1f} mm, inclinação {ori:.1f} graus"
+        assert erro < 0.002 and ori < 3, f"r={r}: erro {erro * 1000:.1f} mm, inclinaçêo {ori:.1f} graus"
 
 
-@caso("resposta do modelo de visão -> referencial do robô (cm -> m, dentro do alcance, carga)")
+@caso("resposta do modelo de visêo -> referencial do robô (cm -> m, dentro do alcance, carga)")
 def _():
     bruta = extrair_json('lixo antes {"mesa":{"largura_cm":80,"profundidade_cm":50,"cor":"bege"},'
                          '"objetos":[{"nome":"cubo","tipo":"caixa","tamanho":[3,3,3],"pos_cm":[5,0],'
@@ -98,13 +98,13 @@ def _():
     cena, avisos = para_referencial_do_robo(bruta)
     validar_cena(cena)
     assert cena["objetos"][0]["tamanho"] == [0.03, 0.03, 0.03]
-    assert cena["objetos"][0]["pos"][0] >= 0.15, "não empurrou o objeto da borda para o alcance"
+    assert cena["objetos"][0]["pos"][0] >= 0.15, "nêo empurrou o objeto da borda para o alcance"
     assert max(np.hypot(*o["pos"]) for o in cena["objetos"]) <= 0.38
     assert any("empurrada" in a for a in avisos)
     assert any("lata_cheia" in a and "carga" in a for a in avisos), avisos
 
 
-@caso("tarefa com dois objetos no 'pegar' vira aviso, não derruba a cena")
+@caso("tarefa com dois objetos no 'pegar' vira aviso, nêo derruba a cena")
 def _():
     bruta = {"objetos": [{"nome": "bola", "tipo": "esfera", "tamanho": [6], "pos_cm": [22, 0]},
                          {"nome": "bandeja", "tipo": "recipiente", "tamanho": [20, 14, 3], "pos_cm": [16, -15]}],
@@ -124,7 +124,7 @@ def _():
         assert r["planos_completos"] >= 4, f"{o['nome']}: {r['planos_completos']}/5"
 
 
-@caso("episódios gravam série temporal (5 juntas + garra) e anotação em 4 níveis")
+@caso("episódios gravam série temporal (5 juntas + garra) e anotaçêo em 4 níveis")
 def _():
     with tempfile.TemporaryDirectory() as tmp:
         r = gerar(MESA, tmp, 3, semente=1, imagens=True, log=lambda *a: None)
@@ -139,7 +139,7 @@ def _():
         assert a["qualidade"]["peso_no_treino"] in (0.0, 1.0)
 
 
-@caso("vagas: três objetos no mesmo recipiente ganham lugares que não se sobrepõem")
+@caso("vagas: três objetos no mesmo recipiente ganham lugares que nêo se sobrepõem")
 def _():
     nomes = ["cubo_vermelho", "bola_tenis", "potinho_azul"]
     passos = distribuir_vagas(MESA, [{"pegar": n, "destino": "bandeja"} for n in nomes])
@@ -150,7 +150,7 @@ def _():
     assert x[-1] + larg["potinho_azul"] / 2 <= 0.1 - 0.006
 
 
-@caso("a prova na simulação separa o plano ruim do bom (sem vagas < com vagas)")
+@caso("a prova na simulaçêo separa o plano ruim do bom (sem vagas < com vagas)")
 def _():
     passos = [{"pegar": "cubo_vermelho", "destino": "bandeja"},
               {"pegar": "potinho_azul", "destino": "bandeja"}]
@@ -168,7 +168,7 @@ def _():
     assert r["planos_completos"] >= 8, r["planos_completos"]
 
 
-@caso("objeto em cima de outro na bandeja não conta como 'dentro'")
+@caso("objeto em cima de outro na bandeja nêo conta como 'dentro'")
 def _():
     from real2sim.provar import rodar_plano
     passos = [{"pegar": "cubo_vermelho", "destino": "bandeja"}, {"pegar": "potinho_azul", "destino": "bandeja"}]
@@ -176,7 +176,7 @@ def _():
     assert res[0]["sucesso"] and not res[-1]["sucesso"], res
 
 
-@caso("erro de medida: pior caso encolhe o recipiente 15% e não passa da garra (9 cm)")
+@caso("erro de medida: pior caso encolhe o recipiente 15% e nêo passa da garra (9 cm)")
 def _():
     from real2sim.episodios import variar
     c = json.loads(json.dumps(MESA))
@@ -188,7 +188,7 @@ def _():
     assert t["cubo_vermelho"][0] > t0["cubo_vermelho"][0] and t["bola_tenis"][0] <= SO101.abertura_max + 1e-9
 
 
-@caso("sorteio das variações não deixa objetos encostados")
+@caso("sorteio das variações nêo deixa objetos encostados")
 def _():
     from real2sim.episodios import _longe, variar
     rng = np.random.default_rng(3)
@@ -199,7 +199,7 @@ def _():
                 assert _longe(a, b, 0.0), (a["nome"], b["nome"])
 
 
-@caso("exercícios: visão acha cor, forma e posição (erro < 5 mm) sem ler a física")
+@caso("exercícios: visêo acha cor, forma e posiçêo (erro < 5 mm) sem ler a física")
 def _():
     from exercicios.medir_visao import medir
     r = medir(4, semente=11)
@@ -209,7 +209,7 @@ def _():
     assert r["erro_medio_mm"] < 5 and r["erro_max_mm"] < 10, r
 
 
-@caso("exercícios: frases em português viram a ação certa; frase sem sentido não vira nada")
+@caso("exercícios: frases em português viram a açêo certa; frase sem sentido nêo vira nada")
 def _():
     from exercicios.obedecer import FRASES_TESTE, entender
     for frase, acao, cor, forma, _ in FRASES_TESTE:
@@ -229,7 +229,7 @@ def _():
     assert a["limpas"] == 2 and a["robo_concorda_com_a_fisica"] == 2, a["detalhe"]
 
 
-@caso("exercícios: pedido de peça que não está na mesa -> avisa e não mexe")
+@caso("exercícios: pedido de peça que nêo está na mesa -> avisa e nêo mexe")
 def _():
     import contextlib
     import io
@@ -242,7 +242,7 @@ def _():
     with contextlib.redirect_stdout(io.StringIO()):
         r = executar(s, "pega a bola roxa")
     s.fechar()
-    assert r["fez"] == "nada" and "Não vejo" in r["falas"][-1], r
+    assert r["fez"] == "nada" and "Nêo vejo" in r["falas"][-1], r
 
 
 print()

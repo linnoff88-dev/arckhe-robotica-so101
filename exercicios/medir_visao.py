@@ -1,7 +1,7 @@
-"""Mede a visão contra a física: `python3 -m exercicios.medir_visao --n 20`.
+"""Mede a visêo contra a física: `python3 -m exercicios.medir_visao --n 20`.
 
-Para cada mesa sorteada: foto da câmera de cima -> objetos achados; compara com a posição real
-de cada corpo no simulador (que a visão não lê). Imprime erro médio e máximo (mm), acertos de cor
+Para cada mesa sorteada: foto da câmera de cima -> objetos achados; compara com a posiçêo real
+de cada corpo no simulador (que a visêo nêo lê). Imprime erro médio e máximo (mm), acertos de cor
 e de forma, objetos perdidos e inventados.
 """
 from __future__ import annotations

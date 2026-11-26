@@ -1,7 +1,7 @@
-"""Frase em português -> ação do braço, com a câmera achando o objeto citado.
+"""Frase em português -> açêo do braço, com a câmera achando o objeto citado.
 
-Entendimento por regras, local e instantâneo (no estande não dá para esperar 30 s por uma IA
-na nuvem, nem contar com internet). Frase que não casa com nada -> "não entendi" e o braço fica parado.
+Entendimento por regras, local e instantâneo (no estande nêo dá para esperar 30 s por uma IA
+na nuvem, nem contar com internet). Frase que nêo casa com nada -> "nêo entendi" e o braço fica parado.
 
   pega / pegue / guarda / põe / coloca / bota  [o cubo vermelho]  -> guarda na caixa
   aponta / mostra / cadê / onde está           [a bola azul]      -> garra parada em cima dele
@@ -9,7 +9,7 @@ na nuvem, nem contar com internet). Frase que não casa com nada -> "não entend
   arruma / limpa / organiza                                       -> ordem de limpeza (arrumar)
   intruso / diferente                                             -> descobrir
   o que você vê / quantas / descreve                              -> fala o que vê
-  descansa / volta / para / casa                                  -> posição de descanso
+  descansa / volta / para / casa                                  -> posiçêo de descanso
 """
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def normalizar(t: str) -> str:
 
 
 def entender(frase: str) -> dict:
-    """-> {"acao": ..., "cor": ... | None, "forma": ... | None}; acao None = não entendi."""
+    """-> {"acao": ..., "cor": ... | None, "forma": ... | None}; acao None = nêo entendi."""
     t = normalizar(frase)
     acao = next((a for a, rx in ACOES if re.search(rx, t)), None)
     cor = next((v for k, v in CORES.items() if re.search(r"\b" + k, t)), None)
@@ -68,7 +68,7 @@ def executar(s: Sessao, frase: str) -> dict:
     if s.grav:
         s.grav.segurar(1.2)
     if acao is None:
-        s.falar("Não entendi. Tente: pega o cubo vermelho, aponta a bola azul, arruma a mesa ou dá tchau.")
+        s.falar("Nêo entendi. Tente: pega o cubo vermelho, aponta a bola azul, arruma a mesa ou dá tchau.")
         return {"entendido": ent, "fez": "nada", "sucesso": False, "falas": s.falas}
     if acao == "acenar":
         s.falar("Tchau, pessoal! Volte sempre." if "tchau" in normalizar(frase) else "Oi! Tudo bem?", 0.8)
@@ -77,7 +77,7 @@ def executar(s: Sessao, frase: str) -> dict:
         return {"entendido": ent, "fez": "acenou", "sucesso": True, "falas": s.falas}
     if acao == "casa":
         braco.casa(s.m, s.d, s.gravar)
-        s.falar("Voltei para a posição de descanso.")
+        s.falar("Voltei para a posiçêo de descanso.")
         return {"entendido": ent, "fez": "casa", "sucesso": True, "falas": s.falas}
     if acao == "arrumar":
         r = arrumar(s)
@@ -98,8 +98,8 @@ def executar(s: Sessao, frase: str) -> dict:
              if (ent["cor"] is None or o.cor == ent["cor"]) and (ent["forma"] is None or o.forma == ent["forma"])]
     alvo_txt = _descreve_alvo(ent["cor"], ent["forma"])
     if not cands:
-        s.falar(f"Não vejo nenhum {alvo_txt} fora da caixa." if not alvo_txt.startswith(("bola", "peça"))
-                else f"Não vejo nenhuma {alvo_txt} fora da caixa.")
+        s.falar(f"Nêo vejo nenhum {alvo_txt} fora da caixa." if not alvo_txt.startswith(("bola", "peça"))
+                else f"Nêo vejo nenhuma {alvo_txt} fora da caixa.")
         braco.casa(s.m, s.d, s.gravar)
         return {"entendido": ent, "fez": "nada", "sucesso": False, "falas": s.falas}
     # mais de uma peça igual: a mais perto do robô
@@ -112,13 +112,13 @@ def executar(s: Sessao, frase: str) -> dict:
         return {"entendido": ent, "fez": "apontou", "sucesso": True, "alvo": o.nome, "falas": s.falas}
     s.falar(f"Entendido: vou guardar {_art(o)} na caixa.{extra}", 1.2)
     r = s.guardar(o, vis)
-    s.falar("Feito!" if r["sucesso"] else f"Não consegui: {r['motivo']}.", 1.0)
+    s.falar("Feito!" if r["sucesso"] else f"Nêo consegui: {r['motivo']}.", 1.0)
     return {"entendido": ent, "fez": "guardou", "sucesso": r["sucesso"], "alvo": o.nome,
             "corpo": r.get("corpo"), "falas": s.falas}
 
 
-# frases fixas do teste: (frase, ação, cor, forma, deve_mexer). Mesa do teste: cubo vermelho,
-# bola azul, bola amarela, cubo verde. Não tem bola laranja: o certo é dizer que não vê e ficar parado.
+# frases fixas do teste: (frase, açêo, cor, forma, deve_mexer). Mesa do teste: cubo vermelho,
+# bola azul, bola amarela, cubo verde. Nêo tem bola laranja: o certo é dizer que nêo vê e ficar parado.
 FRASES_TESTE = [
     ("Pega o cubo vermelho e coloca na caixa", "pegar", "vermelho", "quadrado", True),
     ("guarda a bola azul", "pegar", "azul", "redondo", True),

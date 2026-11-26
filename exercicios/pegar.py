@@ -1,8 +1,8 @@
-"""Gerador guiado pela visão: o braço pega onde a CÂMERA disse que o objeto está.
+"""Gerador guiado pela visêo: o braço pega onde a CÂMERA disse que o objeto está.
 
-O `Gerador` do real2sim lê a posição exata do objeto na física a cada passo. Aqui:
-  - antes de pegar: posição, largura, forma e giro vêm da foto (`visao.Objeto`);
-  - depois que os dois dedos seguram (no real: corrente/posição do servo da garra), o objeto
+O `Gerador` do real2sim lê a posiçêo exata do objeto na física a cada passo. Aqui:
+  - antes de pegar: posiçêo, largura, forma e giro vêm da foto (`visao.Objeto`);
+  - depois que os dois dedos seguram (no real: corrente/posiçêo do servo da garra), o objeto
     anda junto com a garra (ponta + desvio medido no instante em que fechou);
   - a caixa vem da foto também; os outros objetos a contornar, idem.
 O corpo do simulador só entra para a física sentir contato (dedos) e para conferir no fim.
@@ -25,18 +25,18 @@ class GeradorVisao(Gerador):
         self.desvio_mao = None
         self.soltou = False
         super().__init__(m, d, corpo, destino_corpo, vaga=vaga)
-        # o que a visão mediu substitui o que o modelo sabe do objeto
+        # o que a visêo mediu substitui o que o modelo sabe do objeto
         self.meia_altura = self.meia_altura_eixo = est.largura / 2
         self.raio = est.largura / 2
         self.esfera = est.forma == "redondo"
         # abre só o necessário (largura + ~3,5 cm): aberta toda (11 cm) o dedo empurra a peça vizinha
-        # e a bola rola para fora da mesa. Medido no modelo: ~8,8 cm de vão a 1,0 rad.
+        # e a bola rola para fora da mesa. Medido no modelo: ~8,8 cm de vêo a 1,0 rad.
         self.aberta = float(np.clip(-0.17 + (est.largura + 0.035) * 13.3, 0.5, SO101.garra_aberta))
         self.fecha, self.largura = self._escolher_pegada()
         from real2sim.gerador import rot_garra
         self.R_alvo = rot_garra(self.fecha)
 
-    # ---------- percepção ----------
+    # ---------- percepçêo ----------
     def _segurando(self) -> bool:
         return hasattr(self, "dedos") and len(self.dedos_tocando()) >= 2
 
@@ -106,7 +106,7 @@ def corpo_mais_perto(m, d, est: Objeto) -> str:
 
 
 def vagas(caixa: Caixa) -> list[tuple[float, float]]:
-    """Lugares dentro da caixa: 2 x 2 se couber (caixa padrão 17 x 12 cm), senão 3 em fila."""
+    """Lugares dentro da caixa: 2 x 2 se couber (caixa padrêo 17 x 12 cm), senêo 3 em fila."""
     lx, ly = caixa.tamanho[0] - 0.012, caixa.tamanho[1] - 0.012
     if min(lx, ly) >= 0.1:
         return [(sx * lx / 4, sy * ly / 4) for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1))]

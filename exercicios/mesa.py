@@ -1,6 +1,6 @@
 """Mesas sorteadas para os exercícios: cubos de 3 cm e bolas de 4 cm coloridos + a caixa preta.
 
-A cena sorteada existe só para montar a física; os exercícios NÃO leem as posições daqui:
+A cena sorteada existe só para montar a física; os exercícios NêO leem as posições daqui:
 quem diz onde está cada coisa é a câmera (`visao.perceber`).
 """
 from __future__ import annotations
@@ -35,7 +35,7 @@ def lugares(rng: np.random.Generator, n: int, sep: float = 0.07) -> list[np.ndar
         if all(np.linalg.norm(p - q) >= sep for q in pts):
             pts.append(p)
     if len(pts) < n:
-        raise RuntimeError(f"não coube {n} peças na mesa")
+        raise RuntimeError(f"nêo coube {n} peças na mesa")
     return pts
 
 
@@ -72,7 +72,7 @@ def mesa_bagunca(rng: np.random.Generator, n: int | None = None) -> dict:
 
 
 def montar(cena: dict, luz: float = 0.6):
-    """Compila a cena, baixa a luz para a câmera não estourar (no real: exposição da câmera),
+    """Compila a cena, baixa a luz para a câmera nêo estourar (no real: exposiçêo da câmera),
     põe o braço em casa e deixa a física assentar."""
     import mujoco
     from real2sim.cena2mjcf import compilar

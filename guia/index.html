@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>robotica-so101 — gêmeo de simulação do braço SO-101</title>
-<meta name="description" content="Gêmeo de simulação (MuJoCo) do braço Hiwonder SO-ARM101 / LeRobot: pega e solta cubo, bola de tênis e potinho na física, gera episódios de treino e prova o plano antes do braço real.">
+<title>robotica-so101 — gêmeo de simulaçêo do braço SO-101</title>
+<meta name="description" content="Gêmeo de simulaçêo (MuJoCo) do braço Hiwonder SO-ARM101 / LeRobot: pega e solta cubo, bola de tênis e potinho na física, gera episódios de treino e prova o plano antes do braço real.">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/robotica-so101/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/robotica-so101/guia/en/">
 <link rel="alternate" hreflang="es" href="https://inematds.github.io/robotica-so101/guia/es/">
@@ -135,13 +135,13 @@
     <div>
       <span class="chip">Hiwonder SO-ARM101 · LeRobot · MuJoCo</span>
       <h1>O braço que vai para a mesa já <span class="amb">treina</span> no simulador</h1>
-      <p class="lead">Gêmeo de simulação do SO-101: pega, leva e solta objetos leves na física, gera dados de treino e prova o plano antes de ligar um motor.</p>
+      <p class="lead">Gêmeo de simulaçêo do SO-101: pega, leva e solta objetos leves na física, gera dados de treino e prova o plano antes de ligar um motor.</p>
       <div class="cta">
         <a class="btn" href="#guia">Começar o guia</a>
         <a class="btn ghost" href="https://github.com/inematds/robotica-so101" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
-    <figure><img src="assets/banner.jpg" alt="Banner: gêmeo do SO-101, o braço pega e solta na simulação"></figure>
+    <figure><img src="assets/banner.jpg" alt="Banner: gêmeo do SO-101, o braço pega e solta na simulaçêo"></figure>
   </div>
 </header>
 
@@ -153,30 +153,30 @@
 <section id="oque"><div class="wrap">
   <span class="chip">O que é</span>
   <h2>Um projeto por robô: este é o do SO-101</h2>
-  <p class="sub">Continua o <a href="https://inematds.github.io/robotica-real2sim/guia/" target="_blank" rel="noopener">robotica-real2sim</a>, que fez o mesmo com um braço industrial Franka Panda. O SO-101 alcança metade e carrega 15 vezes menos, então quase tudo mudou: cinemática, garra, mesa e objetos.</p>
+  <p class="sub">Continua o <a href="https://inematds.github.io/robotica-real2sim/guia/" target="_blank" rel="noopener">robotica-real2sim</a>, que fez o mesmo com um braço industrial Franka Panda. O SO-101 alcança metade e carrega 15 vezes menos, entêo quase tudo mudou: cinemática, garra, mesa e objetos.</p>
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Banner: do simulador ao braço real, as etapas do projeto" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🦾 O braço certo</h3><p>Modelo oficial do SO-101 (MuJoCo Menagerie): 5 juntas no braço, garra com um dedo fixo e um que gira, servos com força máxima de 2,94 N·m.</p></div>
-    <div class="card"><h3>🦾 Pega e solta de verdade</h3><p>Cubo de 3 cm, bola de tênis e potinho de 4 cm vão para a bandeja na física: 50 de 50 episódios para cada um.</p></div>
-    <div class="card"><h3>🦾 Prova antes do motor</h3><p>Todo plano roda dezenas de vezes com variações de posição e de tamanho. Nada vai para o braço real sem passar na prova do pior caso.</p></div>
+    <div class="card"><h3>🦾 Pega e solta de verdade</h3><p>Cubo de 3 cm, bola de tênis e potinho de 4 cm vêo para a bandeja na física: 50 de 50 episódios para cada um.</p></div>
+    <div class="card"><h3>🦾 Prova antes do motor</h3><p>Todo plano roda dezenas de vezes com variações de posiçêo e de tamanho. Nada vai para o braço real sem passar na prova do pior caso.</p></div>
   </div>
 </div></section>
 
 <section id="fluxo"><div class="wrap">
   <span class="chip">Como funciona</span>
   <h2>Da mesa descrita ao dado de treino</h2>
-  <p class="sub">A mesa vira um arquivo <code>cena.json</code> (escrito à mão ou tirado de uma foto por um modelo de visão). Daí em diante tudo roda local, sem API.</p>
+  <p class="sub">A mesa vira um arquivo <code>cena.json</code> (escrito à mêo ou tirado de uma foto por um modelo de visêo). Daí em diante tudo roda local, sem API.</p>
   <div class="flow">
     <span>cena.json</span><span class="arr">→</span>
     <span>cena MuJoCo com o SO-101</span><span class="arr">→</span>
     <span>gerador de movimento</span><span class="arr">→</span>
     <span>prova com variações</span><span class="arr">→</span>
-    <span>episódios + anotação</span><span class="arr">→</span>
+    <span>episódios + anotaçêo</span><span class="arr">→</span>
     <span>dataset LeRobot</span>
   </div>
   <div class="grid g3" style="margin-top:24px">
-    <div class="card"><div class="num">1</div><h3>Cinemática de 5 juntas</h3><p>A posição da ponta manda; a garra fica reta para baixo quando dá e inclina sozinha quando o braço não alcança. O giro do pulso escolhe de que lado a garra fecha.</p></div>
-    <div class="card"><div class="num">2</div><h3>Garra assimétrica</h3><p>O objeto é pego encostado no dedo fixo; a bola é pega um pouco abaixo do centro, senão o dedo móvel empurra para baixo e ela escorrega.</p></div>
+    <div class="card"><div class="num">1</div><h3>Cinemática de 5 juntas</h3><p>A posiçêo da ponta manda; a garra fica reta para baixo quando dá e inclina sozinha quando o braço nêo alcança. O giro do pulso escolhe de que lado a garra fecha.</p></div>
+    <div class="card"><div class="num">2</div><h3>Garra assimétrica</h3><p>O objeto é pego encostado no dedo fixo; a bola é pega um pouco abaixo do centro, senêo o dedo móvel empurra para baixo e ela escorrega.</p></div>
     <div class="card"><div class="num">3</div><h3>Caminho com desvio</h3><p>O objeto carregado passa só 1,5 cm acima da borda da bandeja e contorna o que está na mesa: passar por cima de uma bola de tênis já fica fora do alcance.</p></div>
   </div>
 </div></section>
@@ -184,7 +184,7 @@
 <section id="pre"><div class="wrap">
   <span class="chip">Pré-requisitos</span>
   <h2>O que precisa para rodar</h2>
-  <p class="sub">Testado em Linux com Python 3.12. Não precisa de placa de vídeo dedicada: as imagens saem pelo EGL.</p>
+  <p class="sub">Testado em Linux com Python 3.12. Nêo precisa de placa de vídeo dedicada: as imagens saem pelo EGL.</p>
   <div class="grid g3">
     <div class="card"><h3>Python 3.10+ e git</h3><p>O instalador cria o ambiente virtual e baixa o modelo do SO-101.</p><pre><span class="k">git clone</span> https://github.com/inematds/robotica-so101
 <span class="k">cd</span> robotica-so101 && <span class="k">./instalar.sh</span></pre></div>
@@ -196,7 +196,7 @@
 <section id="guia"><div class="wrap">
   <span class="chip">Guia de uso · passo a passo</span>
   <h2>Do zero aos dados de treino</h2>
-  <p class="sub">Todos os comandos abaixo rodam na pasta do projeto. Use sempre <code>MUJOCO_GL=egl</code> se não houver tela (o <code>r2s.py</code> já faz isso).</p>
+  <p class="sub">Todos os comandos abaixo rodam na pasta do projeto. Use sempre <code>MUJOCO_GL=egl</code> se nêo houver tela (o <code>r2s.py</code> já faz isso).</p>
 
   <div class="step"><div class="b">1</div><div>
     <h3>Instalar e testar</h3>
@@ -219,21 +219,21 @@
 
   <div class="step"><div class="b">4</div><div>
     <h3>Provar um plano com vários objetos</h3>
-    <p>O plano é uma lista de passos <code>pegar → destino</code>. A prova roda N vezes, cada vez com a mesa um pouco diferente, e diz qual passo falha e por quê. Vagas na bandeja são calculadas pelo tamanho de cada objeto.</p>
+    <p>O plano é uma lista de passos <code>pegar → destino</code>. A prova roda N vezes, cada vez com a mesa um pouco diferente, e diz qual passo falha e por quê. Vagas na bandeja sêo calculadas pelo tamanho de cada objeto.</p>
 <pre><span class="k">./r2s.py provar</span> exemplos/mesa-so101/cena.json resultados/mesa-so101/plano.json -n 20
 <span class="k">./r2s.py provar</span> exemplos/mesa-so101/cena.json resultados/mesa-so101/plano.json -n 20 --pior-caso</pre>
   </div></div>
 
   <div class="step"><div class="b">5</div><div>
     <h3>Gerar episódios de treino</h3>
-    <p>Cada episódio sorteia posição, giro e massa dos objetos, grava juntas e comandos a 50 Hz e uma anotação em 4 níveis (objetivo, subtarefa, primitiva, eventos). Com <code>--imagens</code>, grava também as câmeras <code>cima</code> e <code>pulso</code>.</p>
+    <p>Cada episódio sorteia posiçêo, giro e massa dos objetos, grava juntas e comandos a 50 Hz e uma anotaçêo em 4 níveis (objetivo, subtarefa, primitiva, eventos). Com <code>--imagens</code>, grava também as câmeras <code>cima</code> e <code>pulso</code>.</p>
 <pre><span class="k">./r2s.py episodios</span> exemplos/mesa-so101/cena.json /tmp/ep -n 50   <span class="c"># 50/50 em ~9 s</span>
 <span class="k">./r2s.py exportar</span> /tmp/ep /tmp/ds   <span class="c"># dataset LeRobot (precisa do --lerobot)</span></pre>
   </div></div>
 
   <div class="step"><div class="b">6</div><div>
     <h3>Montar a cena a partir de uma foto (opcional)</h3>
-    <p>Um modelo de visão pela assinatura (Codex ou Claude) lê a foto da mesa e devolve os objetos em centímetros; o script leva tudo para o alcance do SO-101 e avisa o que passa da garra (9 cm) ou da carga (200 g).</p>
+    <p>Um modelo de visêo pela assinatura (Codex ou Claude) lê a foto da mesa e devolve os objetos em centímetros; o script leva tudo para o alcance do SO-101 e avisa o que passa da garra (9 cm) ou da carga (200 g).</p>
 <pre><span class="k">./r2s.py foto</span> foto.jpg cena.json --motor codex</pre>
   </div></div>
 </div></section>
@@ -254,7 +254,7 @@
     <tr><td>Potinho de 4 cm</td><td>50/50 episódios</td></tr>
     <tr><td>Os três na mesma bandeja, medida certa</td><td>18/20</td></tr>
     <tr><td>Os três, tamanho errado em ±15%</td><td>18/20</td></tr>
-    <tr><td>Os três, pior caso (bandeja 15% menor)</td><td>6/20: os três quase não cabem</td></tr>
+    <tr><td>Os três, pior caso (bandeja 15% menor)</td><td>6/20: os três quase nêo cabem</td></tr>
     <tr><td>Cubo + potinho sem vagas × com vagas</td><td>0/6 × 6/6</td></tr>
   </table></div>
   <div class="nota"><strong>Alcance medido no modelo:</strong> com a garra reto para baixo, o SO-101 chega de 15 a 30 cm da base, até uns 8 cm de altura. Mais perto, mais longe ou mais alto, a garra precisa inclinar. O fabricante diz 40 cm de alcance; o modelo dá 46,8 cm com o braço esticado.</div>
@@ -264,33 +264,33 @@
 <section id="exercicios"><div class="wrap">
   <span class="chip">Exercícios do estande</span>
   <h2>Descobrir, arrumar e obedecer, olhando pela câmera</h2>
-  <p class="sub">Três atividades para quem passa pelo estande. O braço vê a mesa por uma câmera de cima, sem ler a posição das peças na física, e decide sozinho o que fazer. Medido no gêmeo em 19/10/2026.</p>
+  <p class="sub">Três atividades para quem passa pelo estande. O braço vê a mesa por uma câmera de cima, sem ler a posiçêo das peças na física, e decide sozinho o que fazer. Medido no gêmeo em 19/10/2026.</p>
   <div class="grid g3">
     <div class="card"><h3>🦾 1. Descobrir o intruso</h3><p>Quatro peças, uma diferente na cor ou na forma. O robô olha, diz qual é e por quê, guarda na caixa e comemora.</p><p><b>20/20</b> mesas sorteadas.</p><pre><span class="k">./r2s.py descobrir</span> -n 20</pre></div>
     <div class="card"><h3>🦾 2. Ordem de limpeza</h3><p>Tudo que estiver fora da caixa vai para a caixa. Depois de cada peça ele olha de novo; se uma cair da mesa, ele avisa em vez de dizer "limpo".</p><p><b>20/20</b> mesas limpas, conferido pela física.</p><pre><span class="k">./r2s.py arrumar</span> -n 20</pre></div>
-    <div class="card"><h3>🦾 3. Fale com o robô</h3><p>"Pega o cubo vermelho", "cadê a bola azul?", "arruma a mesa", "dá tchau". Se a peça não está na mesa, ele diz que não vê e fica parado.</p><p><b>11/11</b> frases do teste.</p><pre><span class="k">./r2s.py obedecer</span> --teste</pre></div>
+    <div class="card"><h3>🦾 3. Fale com o robô</h3><p>"Pega o cubo vermelho", "cadê a bola azul?", "arruma a mesa", "dá tchau". Se a peça nêo está na mesa, ele diz que nêo vê e fica parado.</p><p><b>11/11</b> frases do teste.</p><pre><span class="k">./r2s.py obedecer</span> --teste</pre></div>
   </div>
   <div class="ex" style="margin-top:22px">
     <figure><video src="assets/ex-descobrir.mp4" controls muted playsinline preload="none" poster="assets/ex-descobrir.jpg"></video><figcaption>Descobrir: no canto, o que a câmera vê, com o intruso marcado em vermelho.</figcaption></figure>
     <figure><video src="assets/ex-arrumar.mp4" controls muted playsinline preload="none" poster="assets/ex-arrumar.jpg"></video><figcaption>Arrumar: uma peça por vez, sempre olhando de novo antes da próxima.</figcaption></figure>
   </div>
-  <figure style="margin:18px 0 0"><video src="assets/ex-obedecer.mp4" controls muted playsinline preload="none" poster="assets/ex-obedecer.jpg"></video><figcaption>Conversa: o que você vê, pega o cubo vermelho, aponta a bola azul, cadê a bola laranja (não tem), arruma a mesa, dá tchau.</figcaption></figure>
+  <figure style="margin:18px 0 0"><video src="assets/ex-obedecer.mp4" controls muted playsinline preload="none" poster="assets/ex-obedecer.jpg"></video><figcaption>Conversa: o que você vê, pega o cubo vermelho, aponta a bola azul, cadê a bola laranja (nêo tem), arruma a mesa, dá tchau.</figcaption></figure>
   <div class="tblw" style="margin-top:22px"><table class="tbl">
     <tr><th>Medida</th><th>Resultado</th></tr>
-    <tr><td>Visão × física, 20 mesas, 70 peças</td><td>erro médio 1,1 mm (máx. 2,1 mm); cor e forma 70/70</td></tr>
-    <tr><td>Ouvido: voz sintética → Whisper local → frase</td><td>6–7 de 8 (small); saudação curta é o que mais erra, e aí o robô diz "não entendi"</td></tr>
+    <tr><td>Visêo × física, 20 mesas, 70 peças</td><td>erro médio 1,1 mm (máx. 2,1 mm); cor e forma 70/70</td></tr>
+    <tr><td>Ouvido: voz sintética → Whisper local → frase</td><td>6–7 de 8 (small); saudaçêo curta é o que mais erra, e aí o robô diz "nêo entendi"</td></tr>
   </table></div>
-  <div class="nota"><strong>Tudo local:</strong> visão, entendimento da frase, voz (Piper) e ouvido (Whisper) rodam na máquina do estande, sem internet. Montagem, cores das peças e calibração da câmera real em <a href="https://github.com/inematds/robotica-so101/tree/main/exercicios" target="_blank" rel="noopener">exercicios/README.md</a>.</div>
+  <div class="nota"><strong>Tudo local:</strong> visêo, entendimento da frase, voz (Piper) e ouvido (Whisper) rodam na máquina do estande, sem internet. Montagem, cores das peças e calibraçêo da câmera real em <a href="https://github.com/inematds/robotica-so101/tree/main/exercicios" target="_blank" rel="noopener">exercicios/README.md</a>.</div>
 </div></section>
 
 <section id="limites"><div class="wrap">
   <span class="chip">Limites</span>
-  <h2>O que ainda não existe</h2>
-  <p class="sub">Para não prometer o que o projeto não faz.</p>
+  <h2>O que ainda nêo existe</h2>
+  <p class="sub">Para nêo prometer o que o projeto nêo faz.</p>
   <div class="grid g3">
-    <div class="card"><h3>Só simulação</h3><p>O braço real ainda não foi ligado. O driver dos servos Hiwonder HX no LeRobot ainda não foi confirmado.</p></div>
-    <div class="card"><h3>Lata deitada</h3><p>Deitar uma lata alta numa bandeja rasa existe no projeto do Panda, mas não foi portado para o SO-101.</p></div>
-    <div class="card"><h3>Câmera real</h3><p>Nos exercícios a posição já vem da câmera, mas da câmera do simulador. A câmera USB de verdade (calibração com 4 marcas) está escrita e ainda não foi testada (Fase 4).</p></div>
+    <div class="card"><h3>Só simulaçêo</h3><p>O braço real ainda nêo foi ligado. O driver dos servos Hiwonder HX no LeRobot ainda nêo foi confirmado.</p></div>
+    <div class="card"><h3>Lata deitada</h3><p>Deitar uma lata alta numa bandeja rasa existe no projeto do Panda, mas nêo foi portado para o SO-101.</p></div>
+    <div class="card"><h3>Câmera real</h3><p>Nos exercícios a posiçêo já vem da câmera, mas da câmera do simulador. A câmera USB de verdade (calibraçêo com 4 marcas) está escrita e ainda nêo foi testada (Fase 4).</p></div>
   </div>
 </div></section>
 
@@ -299,12 +299,12 @@
   <h2>Do gêmeo ao braço real</h2>
   <p class="sub">Cada fase tem um critério do tipo "comando → saída esperada" em <a href="https://github.com/inematds/robotica-so101/blob/main/docs/PLANO.md" target="_blank" rel="noopener">docs/PLANO.md</a>.</p>
   <div class="phase"><div class="tag">Fase 0 ✓</div><div class="d"><strong>Gêmeo do SO-101 no simulador</strong><span>Feita em 15/10/2026: testes TUDO OK e 50/50 episódios.</span></div></div>
-  <div class="phase"><div class="tag">Fase 1</div><div class="d"><strong>Mesa real medida com fita métrica</strong><span>Medir e fotografar a mesa e comparar o erro de cada modelo de visão, sem ligar motor.</span></div></div>
-  <div class="phase"><div class="tag">Fase 2</div><div class="d"><strong>Montar, ligar e calibrar</strong><span>Fontes certas (líder 5 V, seguidor 12 V), driver dos servos, teleoperação com o braço líder.</span></div></div>
+  <div class="phase"><div class="tag">Fase 1</div><div class="d"><strong>Mesa real medida com fita métrica</strong><span>Medir e fotografar a mesa e comparar o erro de cada modelo de visêo, sem ligar motor.</span></div></div>
+  <div class="phase"><div class="tag">Fase 2</div><div class="d"><strong>Montar, ligar e calibrar</strong><span>Fontes certas (líder 5 V, seguidor 12 V), driver dos servos, teleoperaçêo com o braço líder.</span></div></div>
   <div class="phase"><div class="tag">Fase 3</div><div class="d"><strong>Comparar gêmeo e braço</strong><span>Mesmas 10 posturas nos dois; erro da ponta abaixo de 1 cm.</span></div></div>
-  <div class="phase"><div class="tag">Fase 4</div><div class="d"><strong>A câmera dá a posição</strong><span>Marcadores ArUco nos objetos no lugar da posição perfeita do simulador.</span></div></div>
-  <div class="phase"><div class="tag">Fase 5</div><div class="d"><strong>Primeira prova física</strong><span>20 tentativas reais ao lado da taxa da simulação.</span></div></div>
-  <div class="phase"><div class="tag">Fase 6–7</div><div class="d"><strong>Treino com LeRobot e publicação</strong><span>Só real, só simulação e real + simulação: o gêmeo ajuda?</span></div></div>
+  <div class="phase"><div class="tag">Fase 4</div><div class="d"><strong>A câmera dá a posiçêo</strong><span>Marcadores ArUco nos objetos no lugar da posiçêo perfeita do simulador.</span></div></div>
+  <div class="phase"><div class="tag">Fase 5</div><div class="d"><strong>Primeira prova física</strong><span>20 tentativas reais ao lado da taxa da simulaçêo.</span></div></div>
+  <div class="phase"><div class="tag">Fase 6–7</div><div class="d"><strong>Treino com LeRobot e publicaçêo</strong><span>Só real, só simulaçêo e real + simulaçêo: o gêmeo ajuda?</span></div></div>
 </div></section>
 
 <footer>

@@ -63,7 +63,7 @@ def acenar(m, d, gravar=lambda: None, vezes: int = 2) -> None:
 
 
 def bater_garra(m, d, gravar=lambda: None, vezes: int = 3) -> None:
-    """Abre e fecha a garra rápido (comemoração)."""
+    """Abre e fecha a garra rápido (comemoraçêo)."""
     atu, _, ag = _ids(m)
     q = [d.ctrl[a] for a in atu]
     for _ in range(vezes):

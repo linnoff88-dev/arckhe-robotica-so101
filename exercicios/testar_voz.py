@@ -2,7 +2,7 @@
 robô entende. `python3 -m exercicios.testar_voz [--modelo small|medium]` (precisa de ./instalar.sh --voz).
 
 Medido em 19/10/2026: small 6–7/8 (varia entre rodadas), medium 7/8 (~3 s por frase). Erram as saudações curtas
-("oi robô" vira "pai robô"); nesse caso o robô diz "não entendi" e não se mexe.
+("oi robô" vira "pai robô"); nesse caso o robô diz "nêo entendi" e nêo se mexe.
 """
 from __future__ import annotations
 

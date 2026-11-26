@@ -1,15 +1,15 @@
 """Gerador de movimento em malha fechada: pegar um objeto e pôr no destino.
 
-A cada passo de controle o gerador LÊ a posição atual do objeto (no robô real seria a
-percepção) e recalcula o alvo; a cinemática inversa diferencial transforma o alvo da
+A cada passo de controle o gerador LÊ a posiçêo atual do objeto (no robô real seria a
+percepçêo) e recalcula o alvo; a cinemática inversa diferencial transforma o alvo da
 ponta da garra em ângulos das 5 juntas do braço. Fases: aproximar, descer, fechar, subir,
-levar, baixar, abrir, recuar. Cada fase vira um rótulo da anotação hierárquica.
+levar, baixar, abrir, recuar. Cada fase vira um rótulo da anotaçêo hierárquica.
 
-SO-101: 5 juntas no braço. Com a garra para baixo, as 4 primeiras dão a posição e a inclinação,
-e o giro do pulso (`wrist_roll`) escolhe para que lado a garra fecha. A garra não é simétrica:
+SO-101: 5 juntas no braço. Com a garra para baixo, as 4 primeiras dêo a posiçêo e a inclinaçêo,
+e o giro do pulso (`wrist_roll`) escolhe para que lado a garra fecha. A garra nêo é simétrica:
 um dedo fica parado e o outro gira; o objeto é pego encostado no dedo fixo.
 Medido no modelo: garra reto para baixo alcança 15–30 cm da base até ~8 cm de altura; acima
-disso a cinemática inversa inclina a garra sozinha (o erro de orientação pesa menos que o de posição).
+disso a cinemática inversa inclina a garra sozinha (o erro de orientaçêo pesa menos que o de posiçêo).
 """
 from __future__ import annotations
 
@@ -21,14 +21,14 @@ import numpy as np
 
 from .robos import SO101, Robo
 
-PESO_ORIENTACAO = 0.05  # posição manda: 1 rad de inclinação pesa como 5 cm; inclina quando não alcança
+PESO_ORIENTACAO = 0.05  # posiçêo manda: 1 rad de inclinaçêo pesa como 5 cm; inclina quando nêo alcança
 PESO_GIRO = 0.5  # giro em torno do eixo da garra
 
 
 @dataclass
 class Fase:
     nome: str
-    rotulo: str        # texto da primitiva (nível 3 da anotação)
+    rotulo: str        # texto da primitiva (nível 3 da anotaçêo)
     subtarefa: str     # nível 2
     max_s: float
     inicio: float = 0.0
@@ -45,7 +45,7 @@ class Resultado:
 
 
 def rot_garra(fecha: np.ndarray, aproxima: np.ndarray = np.array([0.0, 0.0, -1.0])) -> np.ndarray:
-    """Matriz da ponta: colunas = (aproximação, y, direção em que a garra abre)."""
+    """Matriz da ponta: colunas = (aproximaçêo, y, direçêo em que a garra abre)."""
     a = aproxima / np.linalg.norm(aproxima)
     c = fecha - np.dot(fecha, a) * a
     c /= np.linalg.norm(c)
@@ -94,7 +94,7 @@ class Gerador:
         self.R_alvo = rot_garra(self.fecha)
         self.ultimo_erro = 0.0
 
-    # ---------- percepção (no real: câmera + estimador de pose) ----------
+    # ---------- percepçêo (no real: câmera + estimador de pose) ----------
     def pos_objeto(self) -> np.ndarray:
         return self.d.xpos[self.obj].copy()
 
@@ -126,11 +126,11 @@ class Gerador:
 
     # ---------- pegada ----------
     def _escolher_pegada(self) -> tuple[np.ndarray, float]:
-        """Direção em que a garra abre (horizontal) e a largura do objeto nessa direção.
-        Sem giro do pulso a garra abre na direção radial (para longe da base); escolhe a face
+        """Direçêo em que a garra abre (horizontal) e a largura do objeto nessa direçêo.
+        Sem giro do pulso a garra abre na direçêo radial (para longe da base); escolhe a face
         do objeto mais perto disso, para o pulso girar o mínimo."""
         p, q = self.pos_objeto(), self.pos_destino()
-        # o pulso guarda o giro do objeto no mundo durante o transporte (girar com o objeto na mão
+        # o pulso guarda o giro do objeto no mundo durante o transporte (girar com o objeto na mêo
         # faz escorregar); mirando a meia distância entre o ângulo da pega e o do destino, o giro do
         # pulso fica pequeno nas duas pontas
         a1, a2 = np.arctan2(p[1], p[0]), np.arctan2(q[1], q[0])
@@ -160,8 +160,8 @@ class Gerador:
 
     def ik(self, alvo: np.ndarray, amort: float = 1e-3) -> np.ndarray:
         """Um passo de IK diferencial (mínimos quadrados amortecidos) -> alvo de juntas.
-        A IK roda sobre a postura COMANDADA (cópia só cinemática), não sobre a medida: o servo do
-        SO-101 é rígido (kp ~1000 N·m/rad), a gravidade quase não deixa erro, e integrar o erro
+        A IK roda sobre a postura COMANDADA (cópia só cinemática), nêo sobre a medida: o servo do
+        SO-101 é rígido (kp ~1000 N·m/rad), a gravidade quase nêo deixa erro, e integrar o erro
         medido (como no Panda) fazia o braço oscilar."""
         m, k = self.m, self.dk
         k.qpos[self.qadr] = self.q_cmd
@@ -170,8 +170,8 @@ class Gerador:
         jp = np.zeros((3, m.nv)); jr = np.zeros((3, m.nv))
         mujoco.mj_jacSite(m, k, jp, jr, self.tcp)
         erro_p = alvo - k.site_xpos[self.tcp]
-        # pesos da rotação: a inclinação do eixo da garra cede quando o braço não alcança; o giro em
-        # torno desse eixo (de que lado a garra fecha) só depende do pulso e não pode ceder
+        # pesos da rotaçêo: a inclinaçêo do eixo da garra cede quando o braço nêo alcança; o giro em
+        # torno desse eixo (de que lado a garra fecha) só depende do pulso e nêo pode ceder
         a = k.site_xmat[self.tcp].reshape(3, 3)[:, 0]
         W = PESO_ORIENTACAO * (np.eye(3) - np.outer(a, a)) + PESO_GIRO * np.outer(a, a)
         J = np.vstack([jp[:, self.dadr], W @ jr[:, self.dadr]])
@@ -192,7 +192,7 @@ class Gerador:
         return self.q_cmd
 
     def erro_orientacao(self) -> float:
-        """Ângulo (rad) entre a garra e a orientação pedida."""
+        """Ângulo (rad) entre a garra e a orientaçêo pedida."""
         Rc = self.d.site_xmat[self.tcp].reshape(3, 3)
         cos = (np.trace(self.R_alvo.T @ Rc) - 1) / 2
         return float(np.arccos(np.clip(cos, -1.0, 1.0)))
@@ -238,7 +238,7 @@ class Gerador:
         acima = np.array([0, 0, altura_seg])
         meia = self.meia_altura
         vel = r.vel
-        # pega no máximo 3 cm abaixo do topo: objeto alto não pode entrar na palma da mão
+        # pega no máximo 3 cm abaixo do topo: objeto alto nêo pode entrar na palma da mêo
         # esfera: a ponta desce abaixo do centro, para os dois dedos apertarem dos dois lados do equador
         # (o dedo móvel do SO-101 toca mais alto que o fixo)
         z_pega = max(-0.4 * self.raio, 0.008 - meia) if self.esfera else max(meia - self.topo_acima, 0.0)
@@ -263,10 +263,10 @@ class Gerador:
         ok = self.mover_para(lambda: pega() + acima, self.aberta, fases["aproximar"], 0.006, vel * 1.6,
                              gravar, cond_extra=alinhado)
         if not ok:
-            res.motivo = "não alcançou a posição acima do objeto"; return self._fim(res)
+            res.motivo = "nêo alcançou a posiçêo acima do objeto"; return self._fim(res)
         ok = self.mover_para(pega, self.aberta, fases["descer"], 0.004, vel * 0.4, gravar)
         if not ok:
-            res.motivo = f"não desceu até o objeto (erro {self.ultimo_erro*100:.1f} cm)"; return self._fim(res)
+            res.motivo = f"nêo desceu até o objeto (erro {self.ultimo_erro*100:.1f} cm)"; return self._fim(res)
         self.esperar(0.8, self.fechada, fases["fechar"], gravar)
         if len(self.dedos_tocando()) < 2:
             res.motivo = "a garra fechou sem segurar o objeto"; return self._fim(res)
@@ -274,7 +274,7 @@ class Gerador:
 
         z0 = self.pos_objeto()[2]
         pega_fixo = d.site_xpos[self.tcp].copy()
-        # sobe até passar da borda do destino antes de andar de lado (senão o objeto bate na parede)
+        # sobe até passar da borda do destino antes de andar de lado (senêo o objeto bate na parede)
         z_transp = self.topo_destino() + 0.015 + meia + (pega_fixo[2] - self.pos_objeto()[2])
         alto = pega_fixo + np.array([0, 0, max(altura_seg, z_transp - pega_fixo[2])])
         self.mover_para(lambda: alto, self.fechada, fases["subir"], 0.01, vel, gravar)
@@ -284,10 +284,10 @@ class Gerador:
 
         # malha fechada: leva o OBJETO (medido) até o destino; a ponta segue com o desvio atual
         # o desvio ponta-objeto é medido uma vez, com o objeto já no ar: se fosse medido a cada passo,
-        # um objeto escorregando para baixo puxaria o alvo para cima (realimentação positiva)
+        # um objeto escorregando para baixo puxaria o alvo para cima (realimentaçêo positiva)
         desvio0 = d.site_xpos[self.tcp] - self.pos_objeto()
         desvio = lambda: desvio0
-        # passa com o fundo do objeto 1,5 cm acima da borda: mais alto, o pulso do SO-101 não
+        # passa com o fundo do objeto 1,5 cm acima da borda: mais alto, o pulso do SO-101 nêo
         # consegue manter a garra para baixo
         def sobre():
             p = self.pos_destino() + desvio()
@@ -307,12 +307,12 @@ class Gerador:
         if not ok or self.tocando() < 1:
             res.motivo = "perdeu o objeto no transporte"; return self._fim(res)
         if self.deitar:
-            res.motivo = "deitar ainda não existe para o SO-101"; return self._fim(res)
+            res.motivo = "deitar ainda nêo existe para o SO-101"; return self._fim(res)
         baixo = lambda: self.pos_destino() + np.array([0, 0, meia + 0.006]) + desvio()
         self.mover_para(baixo, self.fechada, fases["baixar"], 0.008, vel * 0.5, gravar)
         self.esperar(0.6, self.aberta, fases["abrir"], gravar)
         alto = d.site_xpos[self.tcp].copy() + np.array([0, 0, 0.08])
-        # recua devagar nos primeiros centímetros para não arrastar o objeto junto
+        # recua devagar nos primeiros centímetros para nêo arrastar o objeto junto
         perto = d.site_xpos[self.tcp].copy() + np.array([0, 0, 0.02])
         self.mover_para(lambda: perto, self.aberta, fases["recuar"], 0.005, 0.04, gravar)
         inicio_recuo = fases["recuar"].inicio
@@ -394,7 +394,7 @@ class Gerador:
         return [g for g in range(self.m.ngeom) if self.m.geom_bodyid[g] == self.alvo_corpo]
 
     def dentro_do_destino(self) -> bool:
-        """Dentro do recipiente E apoiado no fundo dele: em cima de outro objeto não conta."""
+        """Dentro do recipiente E apoiado no fundo dele: em cima de outro objeto nêo conta."""
         p = self.pos_objeto()
         gs = self._geoms_destino()
         if not gs:

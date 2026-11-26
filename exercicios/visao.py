@@ -1,14 +1,14 @@
-"""Visão do estande: uma câmera fixa olhando a mesa de cima -> lista do que está na mesa.
+"""Visêo do estande: uma câmera fixa olhando a mesa de cima -> lista do que está na mesa.
 
-Só imagem RGB, como a câmera externa do kit. Nada aqui lê a posição dos objetos na física:
-  1. separa os pixels coloridos do fundo (mesa bege, sombra, braço) pela saturação;
+Só imagem RGB, como a câmera externa do kit. Nada aqui lê a posiçêo dos objetos na física:
+  1. separa os pixels coloridos do fundo (mesa bege, sombra, braço) pela saturaçêo;
   2. classifica a cor pelo matiz (vermelho, laranja, amarelo, verde, azul, roxo);
   3. junta os pixels vizinhos em manchas (cada mancha = um objeto);
   4. a caixa de destino é a mancha PRETA grande;
   5. cada mancha vira um raio da câmera; o raio corta a mesa na altura estimada do objeto
      (o tamanho aparente dá a largura, e a altura de um objeto pequeno de estande é parecida
-     com a largura) -> posição em metros no referencial do robô.
-Forma: cantos (quadrado) ou redondo, pela razão área / círculo que envolve a mancha.
+     com a largura) -> posiçêo em metros no referencial do robô.
+Forma: cantos (quadrado) ou redondo, pela razêo área / círculo que envolve a mancha.
 
 Câmera do simulador: intrínsecos e pose exatos do MuJoCo. Câmera real: homografia da mesa
 (4 marcas medidas com fita) em `calibracao.json`; ver `CamReal`.
@@ -24,7 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
-# matiz (graus) de cada cor que a visão reconhece; a mesa bege e a bandeja cinza ficam de fora
+# matiz (graus) de cada cor que a visêo reconhece; a mesa bege e a bandeja cinza ficam de fora
 MATIZ = {"vermelho": 3, "laranja": 32, "amarelo": 57, "verde": 128, "azul": 222, "roxo": 275}
 FEMININO = {"vermelho": "vermelha", "amarelo": "amarela", "roxo": "roxa"}
 
@@ -76,7 +76,7 @@ class Visao:
         if fora:
             partes.append(f"Vejo {_lista(fora)} na mesa")
         if dentro:
-            partes.append(f"{_lista(dentro)} já {'está' if len(dentro) == 1 else 'estão'} na caixa")
+            partes.append(f"{_lista(dentro)} já {'está' if len(dentro) == 1 else 'estêo'} na caixa")
         return "; ".join(partes) + "."
 
 
@@ -88,7 +88,7 @@ def _lista(itens: list[str]) -> str:
 # ---------------- cor ----------------
 
 def hsv(img: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """RGB uint8 -> matiz (graus), saturação e valor (0..1)."""
+    """RGB uint8 -> matiz (graus), saturaçêo e valor (0..1)."""
     f = img.astype(np.float32) / 255.0
     r, g, b = f[..., 0], f[..., 1], f[..., 2]
     mx, mn = f.max(-1), f.min(-1)
@@ -165,7 +165,7 @@ class Camera:
     def para_pixel(self, x: float, y: float, z: float) -> tuple[float, float]: ...
 
     def area(self) -> np.ndarray:
-        """Máscara da área de trabalho: fora dela (chão, borda da mesa) a visão não procura nada."""
+        """Máscara da área de trabalho: fora dela (chêo, borda da mesa) a visêo nêo procura nada."""
         from PIL import Image, ImageDraw
         x0, x1, y0, y1 = AREA
         cantos = [self.para_pixel(x, y, 0.0) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
@@ -217,12 +217,12 @@ class CamSim(Camera):
 
 
 class CamReal(Camera):
-    """Câmera USB fixa acima da mesa (NÃO testada no braço real ainda).
+    """Câmera USB fixa acima da mesa (NêO testada no braço real ainda).
 
     calibracao.json: {"dispositivo": "/dev/video0", "largura": 640, "altura": 480,
                       "altura_camera": 0.85,
                       "pontos": [[u, v, x, y], ...]}   # >= 4 marcas na mesa, x/y medidos com fita (m)
-    Homografia pixel -> mesa (z = 0); objetos com altura são corrigidos pela altura da câmera."""
+    Homografia pixel -> mesa (z = 0); objetos com altura sêo corrigidos pela altura da câmera."""
 
     def __init__(self, calibracao: str | Path):
         c = json.loads(Path(calibracao).read_text(encoding="utf-8"))
@@ -274,11 +274,11 @@ def homografia(px: np.ndarray, mesa: np.ndarray) -> np.ndarray:
     return Hm / Hm[2, 2]
 
 
-# ---------------- percepção ----------------
+# ---------------- percepçêo ----------------
 
 def perceber(cam: Camera, img: np.ndarray | None = None, x_min: float = 0.10) -> Visao:
     """Uma foto -> objetos e caixa. x_min: na pose de foto o braço fica deitado na faixa x < 10 cm,
-    rente à base; o que aparece ali é o próprio braço, não objeto."""
+    rente à base; o que aparece ali é o próprio braço, nêo objeto."""
     img = cam.foto() if img is None else img
     cores, preto = mascaras(img)
     area = cam.area()
@@ -332,7 +332,7 @@ def perceber(cam: Camera, img: np.ndarray | None = None, x_min: float = 0.10) ->
 
 
 def desenhar(img: np.ndarray, vis: Visao, destaque: Objeto | None = None):
-    """Foto com o que a visão achou desenhado por cima (para o vídeo e para o painel do estande)."""
+    """Foto com o que a visêo achou desenhado por cima (para o vídeo e para o painel do estande)."""
     from PIL import Image, ImageDraw
     from real2sim.filmar import _fonte
     im = Image.fromarray(img).convert("RGB")

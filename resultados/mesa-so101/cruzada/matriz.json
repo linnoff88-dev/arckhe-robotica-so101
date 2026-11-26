@@ -24,7 +24,7 @@
   "aprovado": true,
   "falhas": {
    "bola_tenis": {
-    "não alcançou a posição acima do objeto": 1
+    "nêo alcançou a posiçêo acima do objeto": 1
    },
    "potinho_azul": {
     "objeto caiu fora do destino": 1
@@ -86,7 +86,7 @@
   "falhas": {
    "bola_tenis": {
     "objeto caiu fora do destino": 4,
-    "não alcançou a posição acima do objeto": 1
+    "nêo alcançou a posiçêo acima do objeto": 1
    },
    "cubo_vermelho": {
     "objeto caiu fora do destino": 13

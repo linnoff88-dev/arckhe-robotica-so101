@@ -2,7 +2,7 @@
 
   ouvir(segundos) -> texto   microfone via `arecord` + Whisper local (faster-whisper).
                              Instale com `./instalar.sh --voz`. Sem isso, use `--texto`.
-  falar(texto)               voz pt-BR do Piper (`piper` + `aplay`), se existir; senão só imprime.
+  falar(texto)               voz pt-BR do Piper (`piper` + `aplay`), se existir; senêo só imprime.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-# vocabulário do estande: ajuda o Whisper a não trocar "cubo" por "cupom" etc.
+# vocabulário do estande: ajuda o Whisper a nêo trocar "cubo" por "cupom" etc.
 DICA = ("Pedidos para um braço robô: pega o cubo vermelho, guarda a bola azul, aponta, cadê, "
         "arruma a mesa, dá tchau, oi robô.")
 VOZ_PIPER = Path(os.environ.get("PIPER_VOZ", Path.home() / ".local/share/piper/pt_BR-faber-medium.onnx"))
@@ -35,7 +35,7 @@ def ouvir(segundos: float = 4.0, modelo: str = "small") -> str:
         raise SystemExit("Para ouvir pelo microfone: ./instalar.sh --voz (Whisper local). "
                          "Ou digite: --texto \"pega o cubo vermelho\"") from e
     if not shutil.which("arecord"):
-        raise SystemExit("arecord não encontrado (pacote alsa-utils)")
+        raise SystemExit("arecord nêo encontrado (pacote alsa-utils)")
     with tempfile.TemporaryDirectory() as t:
         wav = Path(t) / "fala.wav"
         print(f"(ouvindo {segundos:.0f} s...)")

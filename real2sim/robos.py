@@ -1,10 +1,10 @@
-"""Configuração do robô: tudo o que muda de um braço para outro fica aqui.
+"""Configuraçêo do robô: tudo o que muda de um braço para outro fica aqui.
 
 Hoje só existe o SO-101 (Hiwonder SO-ARM101 / LeRobot); o Panda continua no robotica-real2sim.
 Medidas tiradas do modelo do Menagerie (vendor/menagerie/robotstudio_so101/so101.xml), 15/10/2026.
 
-Referencial da ponta (site `gripperframe`): eixo x local = direção de aproximação (sai da garra),
-eixo z local = direção em que a garra abre (o dedo móvel vai para +z, o dedo fixo fica em -z).
+Referencial da ponta (site `gripperframe`): eixo x local = direçêo de aproximaçêo (sai da garra),
+eixo z local = direçêo em que a garra abre (o dedo móvel vai para +z, o dedo fixo fica em -z).
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ class Robo:
     juntas: tuple[str, ...]          # juntas do braço, na ordem dos atuadores
     junta_garra: str
     ponta: str                       # site da ponta da garra
-    corpos_dedos: tuple[str, ...]    # corpos cujos geoms de colisão contam como "dedo"
+    corpos_dedos: tuple[str, ...]    # corpos cujos geoms de colisêo contam como "dedo"
     garra_aberta: float              # comando da garra (rad)
     garra_fechada: float
     casa: tuple[float, ...]          # postura de descanso das juntas do braço
@@ -48,7 +48,7 @@ SO101 = Robo(
     junta_garra="gripper",
     ponta="gripperframe",
     corpos_dedos=("gripper", "moving_jaw_so101_v1"),
-    garra_aberta=1.5,      # vão de ~11 cm entre as pontas
+    garra_aberta=1.5,      # vêo de ~11 cm entre as pontas
     garra_fechada=-0.17,   # fechada além do contato: o servo aperta com a força máxima (2,94 N·m)
     casa=(0.0, -1.2, 1.0, 1.4, 0.0),
     alcance=(0.12, 0.38),  # o fabricante diz 400 mm; com a garra para baixo o útil vai a ~0,30

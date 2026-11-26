@@ -51,7 +51,7 @@ def lote_arrumar(n: int, semente: int = 0, video: str | None = None, falar=None)
         limpas += ok
         concorda += ok == r["sucesso"]
         linhas.append({"mesa": i, "pecas": total, "na_caixa": int(dentro), "robo_disse_limpa": r["sucesso"]})
-        print(f"  mesa {i + 1:2d}/{n}: {'OK   ' if ok else 'FALHA'} {dentro}/{total} na caixa (robô disse: {'limpa' if r['sucesso'] else 'não limpa'})")
+        print(f"  mesa {i + 1:2d}/{n}: {'OK   ' if ok else 'FALHA'} {dentro}/{total} na caixa (robô disse: {'limpa' if r['sucesso'] else 'nêo limpa'})")
     return {"exercicio": "arrumar", "mesas": n, "limpas": limpas, "taxa": round(limpas / n, 3),
             "robo_concorda_com_a_fisica": concorda, "detalhe": linhas}
 
@@ -78,7 +78,7 @@ def teste_obedecer(semente: int = 3, video: str | None = None) -> dict:
         r = executar(s, frase)
         s.fechar()
         fez = r["sucesso"]
-        if not deve_mexer:  # não entendeu, ou não vê o que pediram: fala e fica parado
+        if not deve_mexer:  # nêo entendeu, ou nêo vê o que pediram: fala e fica parado
             fez = r["fez"] == "nada"
         elif acao == "pegar":
             fez = fez and _na_caixa(m, d, r.get("corpo", ""))
@@ -97,7 +97,7 @@ def teste_obedecer(semente: int = 3, video: str | None = None) -> dict:
 
 
 def obedecer_uma(frases: list[str], semente: int = 3, video: str | None = None, falar=None, ouvir=None) -> dict:
-    """Sessão contínua: várias frases seguidas na mesma mesa (como no estande)."""
+    """Sessêo contínua: várias frases seguidas na mesma mesa (como no estande)."""
     m, d = montar(mesa_teste(semente))
     s = Sessao(m, d, video, falar, "Exercício 3 · Fale com o robô")
     saidas = []

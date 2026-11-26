@@ -87,7 +87,7 @@
    ],
    "fez": "nada",
    "ok": true,
-   "resposta": "Não vejo nenhuma bola laranja fora da caixa."
+   "resposta": "Nêo vejo nenhuma bola laranja fora da caixa."
   },
   {
    "frase": "o que você está vendo?",
@@ -172,7 +172,7 @@
    ],
    "fez": "casa",
    "ok": true,
-   "resposta": "Voltei para a posição de descanso."
+   "resposta": "Voltei para a posiçêo de descanso."
   },
   {
    "frase": "faz um bolo de chocolate",
@@ -189,7 +189,7 @@
    ],
    "fez": "nada",
    "ok": true,
-   "resposta": "Não entendi. Tente: pega o cubo vermelho, aponta a bola azul, arruma a mesa ou dá tchau."
+   "resposta": "Nêo entendi. Tente: pega o cubo vermelho, aponta a bola azul, arruma a mesa ou dá tchau."
   }
  ]
 }

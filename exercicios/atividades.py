@@ -4,10 +4,10 @@
                pega, guarda na caixa e comemora.
   arrumar    — ordem de limpeza: tudo que a câmera vê fora da caixa vai para a caixa; olha de novo
                depois de cada peça e só para quando a mesa está limpa.
-  obedecer   — uma frase (digitada ou falada) vira ação: pegar, apontar, acenar, arrumar, descrever.
+  obedecer   — uma frase (digitada ou falada) vira açêo: pegar, apontar, acenar, arrumar, descrever.
 
 Cada atividade devolve um relatório com o que o robô disse e fez; `Sessao` pode gravar MP4 com a
-câmera geral, o que a visão viu (canto) e a fala na legenda.
+câmera geral, o que a visêo viu (canto) e a fala na legenda.
 """
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ class Sessao:
         if motivo:
             return {"sucesso": False, "motivo": motivo}
         if vis.caixa is None:
-            return {"sucesso": False, "motivo": "não vejo a caixa"}
+            return {"sucesso": False, "motivo": "nêo vejo a caixa"}
         braco.casa(self.m, self.d, self.gravar)
         dentro = [x for x in vis.objetos if x.na_caixa]
         corpo = corpo_mais_perto(self.m, self.d, o)
@@ -106,12 +106,12 @@ def achar_intruso(vis: Visao) -> tuple[Objeto | None, str]:
     if len(unicas_cor) == 1 and len(cores) == 2:
         o = unicas_cor[0]
         resto = next(c for c in cores if c != o.cor)
-        return o, f"Achei o intruso: {_art(o)}. Todas as outras peças são {_plural(resto, objs)}."
+        return o, f"Achei o intruso: {_art(o)}. Todas as outras peças sêo {_plural(resto, objs)}."
     unicas_forma = [o for o in objs if formas[o.forma] == 1]
     if len(unicas_forma) == 1 and len(formas) == 2:
         o = unicas_forma[0]
         return o, f"Achei o intruso: {_art(o)}. É a única {'redonda' if o.forma == 'redondo' else 'quadrada'}."
-    return None, "Olhei bem e não tem um intruso só: tem mais de uma peça diferente."
+    return None, "Olhei bem e nêo tem um intruso só: tem mais de uma peça diferente."
 
 
 def _art(o: Objeto) -> str:
@@ -127,7 +127,7 @@ def _plural(cor: str, objs=None) -> str:
 
 
 def descobrir(s: Sessao) -> dict:
-    s.falar("Vou olhar a mesa e descobrir qual peça não combina com as outras.")
+    s.falar("Vou olhar a mesa e descobrir qual peça nêo combina com as outras.")
     vis = s.olhar()
     o, frase = achar_intruso(vis)
     if o is None:
@@ -143,7 +143,7 @@ def descobrir(s: Sessao) -> dict:
         braco.acenar(s.m, s.d, s.gravar)
         braco.casa(s.m, s.d, s.gravar)
     else:
-        s.falar(f"Não consegui: {r['motivo']}.")
+        s.falar(f"Nêo consegui: {r['motivo']}.")
     return {"sucesso": r["sucesso"], "escolhido": r.get("corpo"), "cor": o.cor, "forma": o.forma,
             "motivo": r["motivo"], "falas": s.falas}
 
@@ -159,7 +159,7 @@ def arrumar(s: Sessao, max_rodadas: int = 6) -> dict:
         vis = s.olhar()
         contagem = max(contagem, len(vis.objetos))
         if vis.caixa is None:
-            s.falar("Não estou vendo a caixa. Coloque a caixa preta na mesa.")
+            s.falar("Nêo estou vendo a caixa. Coloque a caixa preta na mesa.")
             return {"sucesso": False, "guardados": guardados, "falas": s.falas}
         fora = [o for o in vis.fora_da_caixa() if tentou[(o.cor, o.forma)] < 2]
         if not fora:
@@ -174,7 +174,7 @@ def arrumar(s: Sessao, max_rodadas: int = 6) -> dict:
         if longe:
             tentou[(o.cor, o.forma)] = 2
             falhas.append(o.nome)
-            s.falar(f"Não alcanço: {longe}. Chega mais perto de mim?", 1.6)
+            s.falar(f"Nêo alcanço: {longe}. Chega mais perto de mim?", 1.6)
             continue
         r = s.guardar(o, vis)
         (guardados if r["sucesso"] else falhas).append(o.nome)
@@ -184,7 +184,7 @@ def arrumar(s: Sessao, max_rodadas: int = 6) -> dict:
     resto = vis.fora_da_caixa()
     sumiu = contagem - len(vis.objetos)
     if resto:
-        s.falar(f"Não consegui guardar {', '.join(o.nome for o in resto)}.")
+        s.falar(f"Nêo consegui guardar {', '.join(o.nome for o in resto)}.")
     elif sumiu > 0:
         s.falar(f"Contei {contagem} peças e agora vejo {len(vis.objetos)}: "
                 f"{'uma caiu' if sumiu == 1 else str(sumiu) + ' caíram'} da mesa. Me ajuda a pegar?")
@@ -213,7 +213,7 @@ def conferir_fisica(m, d) -> tuple[int, int]:
 # ------------------------------------------------------------------ Gravador
 
 class Gravador:
-    """MP4 30 fps: câmera geral, a foto da visão no canto e a fala do robô embaixo."""
+    """MP4 30 fps: câmera geral, a foto da visêo no canto e a fala do robô embaixo."""
 
     def __init__(self, m, d, arquivo, sessao: Sessao, largura=1280, altura=720, fps=30):
         import imageio.v2 as imageio
@@ -243,7 +243,7 @@ class Gravador:
             dr.text((x0 + 8, y0 + h + 8), "o que a câmera vê", font=self.f2, fill=(250, 204, 21))
         if self.s.titulo:
             dr.text((24, 18), self.s.titulo, font=self.f2, fill=(250, 204, 21))
-        dr.text((24, 18 + int(self.H * 0.04)), f"SO-101 · simulação MuJoCo · t = {self.d.time:5.1f} s",
+        dr.text((24, 18 + int(self.H * 0.04)), f"SO-101 · simulaçêo MuJoCo · t = {self.d.time:5.1f} s",
                 font=self.f2, fill=(235, 235, 235))
         if self.s.legenda:
             txt = self.s.legenda
