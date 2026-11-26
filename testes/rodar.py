@@ -81,7 +81,7 @@ def _():
             q = g.ik(alvo)
             g.dk.qpos[g.qadr] = q
         import mujoco as mj
-        mj.mj_kinematics(m, g.dk)
+        mj.mj_kARCKHÉtics(m, g.dk)
         erro = np.linalg.norm(g.dk.site_xpos[g.tcp] - alvo)
         ori = np.degrees(np.arccos(np.clip(-g.dk.site_xmat[g.tcp].reshape(3, 3)[2, 0], -1, 1)))
         assert erro < 0.002 and ori < 3, f"r={r}: erro {erro * 1000:.1f} mm, inclinaçêo {ori:.1f} graus"

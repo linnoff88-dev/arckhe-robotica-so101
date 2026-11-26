@@ -1,6 +1,6 @@
 # robotica-so101
 
-[![Gemelo del SO-101](guia/assets/banner-es.jpg)](https://inematds.github.io/robotica-so101/guia/es/)
+[![Gemelo del SO-101](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,10 +10,10 @@ Es una copia virtual (un "gemelo") del brazo robótico SO-101, el kit económico
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/robotica-so101/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 Gemelo de simulación del brazo **SO-101** (kit Hiwonder SO-ARM101, LeRobot) y el camino hasta el brazo real.
-Es la continuación de [robotica-real2sim](https://github.com/inematds/robotica-real2sim), que hace lo mismo
+Es la continuación de [robotica-real2sim](https://github.com/linnoff88-dev/robotica-real2sim), que hace lo mismo
 con un Franka Panda simulado: foto de la mesa → gemelo MuJoCo → episodios → plan probado en la física. Aquí
 el gemelo pasa a ser el brazo que va a estar en la mesa de verdad.
 

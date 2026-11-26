@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>robotica-so101 — gemelo de simulación del brazo SO-101</title>
 <meta name="description" content="Gemelo de simulación (MuJoCo) del brazo Hiwonder SO-ARM101 / LeRobot: toma y suelta un cubo, una pelota de tenis y un frasquito en la física, genera episodios de entrenamiento y prueba el plan antes del brazo real.">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/robotica-so101/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/robotica-so101/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/robotica-so101/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -39,8 +39,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -113,9 +113,9 @@
   <a class="brand" href="#top"><span class="emoji">🦾</span> robotica-so101</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">Qué es</a>
@@ -125,7 +125,7 @@
     <a class="sec" href="#roadmap">Hoja de ruta</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/inematds/robotica-so101" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/robotica-so101" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -138,7 +138,7 @@
       <p class="lead">Gemelo de simulación del SO-101: toma, lleva y suelta objetos livianos en la física, genera datos de entrenamiento y prueba el plan antes de encender un motor.</p>
       <div class="cta">
         <a class="btn" href="#guia">Empezar la guía</a>
-        <a class="btn ghost" href="https://github.com/inematds/robotica-so101" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/robotica-so101" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
     <figure><img src="../assets/banner-es.jpg" alt="Banner: gemelo del SO-101, el brazo toma y suelta en la simulación"></figure>
@@ -153,7 +153,7 @@
 <section id="oque"><div class="wrap">
   <span class="chip">Qué es</span>
   <h2>Un proyecto por robot: este es el del SO-101</h2>
-  <p class="sub">Continúa el <a href="https://inematds.github.io/robotica-real2sim/guia/es/" target="_blank" rel="noopener">robotica-real2sim</a>, que hizo lo mismo con un brazo industrial Franka Panda. El SO-101 alcanza la mitad y carga 15 veces menos, así que casi todo cambió: cinemática, pinza, mesa y objetos.</p>
+  <p class="sub">Continúa el <a href="https://linnoff88-dev.github.io/arckhe-/guia/es/" target="_blank" rel="noopener">robotica-real2sim</a>, que hizo lo mismo con un brazo industrial Franka Panda. El SO-101 alcanza la mitad y carga 15 veces menos, así que casi todo cambió: cinemática, pinza, mesa y objetos.</p>
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Banner: del simulador al brazo real, las etapas del proyecto" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🦾 El brazo correcto</h3><p>Modelo oficial del SO-101 (MuJoCo Menagerie): 5 articulaciones en el brazo, pinza con un dedo fijo y uno que gira, servos con fuerza máxima de 2,94 N·m.</p></div>
@@ -186,7 +186,7 @@
   <h2>Qué se necesita para ejecutarlo</h2>
   <p class="sub">Probado en Linux con Python 3.12. No necesita tarjeta de video dedicada: las imágenes salen por EGL.</p>
   <div class="grid g3">
-    <div class="card"><h3>Python 3.10+ y git</h3><p>El instalador crea el entorno virtual y descarga el modelo del SO-101.</p><pre><span class="k">git clone</span> https://github.com/inematds/robotica-so101
+    <div class="card"><h3>Python 3.10+ y git</h3><p>El instalador crea el entorno virtual y descarga el modelo del SO-101.</p><pre><span class="k">git clone</span> https://github.com/linnoff88-dev/robotica-so101
 <span class="k">cd</span> robotica-so101 && <span class="k">./instalar.sh</span></pre></div>
     <div class="card"><h3>ffmpeg (para video)</h3><p>Solo para el comando <code>filmar</code>.</p><pre><span class="k">sudo apt install</span> ffmpeg</pre></div>
     <div class="card"><h3>LeRobot (opcional)</h3><p>Solo para exportar los episodios como dataset de LeRobot.</p><pre><span class="k">./instalar.sh</span> --lerobot</pre></div>
@@ -280,7 +280,7 @@
     <tr><td>Visión × física, 20 mesas, 70 piezas</td><td>error medio 1,1 mm (máx. 2,1 mm); color y forma 70/70</td></tr>
     <tr><td>Oído: voz sintética → Whisper local → frase</td><td>6–7 de 8 (small); el saludo corto es lo que más falla, y entonces el robot dice "no entendí"</td></tr>
   </table></div>
-  <div class="nota"><strong>Todo local:</strong> visión, comprensión de la frase, voz (Piper) y oído (Whisper) se ejecutan en la máquina del stand, sin internet. Montaje, colores de las piezas y calibración de la cámara real en <a href="https://github.com/inematds/robotica-so101/tree/main/exercicios" target="_blank" rel="noopener">exercicios/README.md</a>.</div>
+  <div class="nota"><strong>Todo local:</strong> visión, comprensión de la frase, voz (Piper) y oído (Whisper) se ejecutan en la máquina del stand, sin internet. Montaje, colores de las piezas y calibración de la cámara real en <a href="https://github.com/linnoff88-dev/robotica-so101/tree/main/exercicios" target="_blank" rel="noopener">exercicios/README.md</a>.</div>
 </div></section>
 
 <section id="limites"><div class="wrap">
@@ -297,7 +297,7 @@
 <section id="roadmap"><div class="wrap">
   <span class="chip">Hoja de ruta</span>
   <h2>Del gemelo al brazo real</h2>
-  <p class="sub">Cada fase tiene un criterio del tipo "comando → salida esperada" en <a href="https://github.com/inematds/robotica-so101/blob/main/docs/PLANO.md" target="_blank" rel="noopener">docs/PLANO.md</a> (en portugués).</p>
+  <p class="sub">Cada fase tiene un criterio del tipo "comando → salida esperada" en <a href="https://github.com/linnoff88-dev/robotica-so101/blob/main/docs/PLANO.md" target="_blank" rel="noopener">docs/PLANO.md</a> (en portugués).</p>
   <div class="phase"><div class="tag">Fase 0 ✓</div><div class="d"><strong>Gemelo del SO-101 en el simulador</strong><span>Terminada el 15/10/2026: pruebas TUDO OK y 50/50 episodios.</span></div></div>
   <div class="phase"><div class="tag">Fase 1</div><div class="d"><strong>Mesa real medida con cinta métrica</strong><span>Medir y fotografiar la mesa y comparar el error de cada modelo de visión, sin encender motores.</span></div></div>
   <div class="phase"><div class="tag">Fase 2</div><div class="d"><strong>Armar, encender y calibrar</strong><span>Fuentes correctas (líder 5 V, seguidor 12 V), driver de los servos, teleoperación con el brazo líder.</span></div></div>
@@ -311,8 +311,8 @@
   <div class="wrap">
     <div class="pill">MuJoCo</div><div class="pill">Python</div><div class="pill">LeRobot</div><div class="pill">SO-101</div>
     <p style="margin-top:18px">robotica-so101 · código MIT, modelo del SO-101 de MuJoCo Menagerie (Apache-2.0) ·
-      <a href="https://github.com/inematds/robotica-so101">inematds/robotica-so101</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/robotica-so101">linnoff88-dev/robotica-so101</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
 

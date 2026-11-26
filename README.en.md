@@ -1,6 +1,6 @@
 # robotica-so101
 
-[![SO-101 twin](guia/assets/banner-en.jpg)](https://inematds.github.io/robotica-so101/guia/en/)
+[![SO-101 twin](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,10 +10,10 @@ It is a virtual copy (a "twin") of the SO-101 robotic arm, the low-cost 5-joint 
 
 ## 📖 User guide
 
-Full guide (landing + step by step): **https://inematds.github.io/robotica-so101/guia/en/**
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
 Simulation twin of the **SO-101** arm (Hiwonder SO-ARM101 kit, LeRobot) and the path to the real arm.
-It continues [robotica-real2sim](https://github.com/inematds/robotica-real2sim), which does the same
+It continues [robotica-real2sim](https://github.com/linnoff88-dev/robotica-real2sim), which does the same
 with a simulated Franka Panda: photo of the table → MuJoCo twin → episodes → plan proven in physics. Here
 the twin becomes the arm that will actually be on the table.
 
@@ -24,7 +24,7 @@ in one plan pass the test. Next: Phase 1 (real table measured with a tape measur
 ## Why a separate project
 
 The SO-101 is a different class of arm: ~40 cm reach and 200 g payload, versus ~85 cm and 3 kg for the Panda.
-The model, the kinematics (5 joints instead of 7), the gripper, the table and the objects all change. Kept separate, one does not break
+The model, the kARCKHÉtics (5 joints instead of 7), the gripper, the table and the objects all change. Kept separate, one does not break
 the other.
 
 ## The arm

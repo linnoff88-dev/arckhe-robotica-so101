@@ -180,7 +180,7 @@ O kit é de **ensino e protótipo** (200 g, 40 cm, PLA), nêo de produçêo. Den
 | **Montar kits pequenos** | loja online, brinde, laboratório | pegar 3–5 itens leves de potes e pôr numa caixinha | kits completos sem erro em 20 |
 | **Mostrar a peça para a câmera** | inspeçêo, catálogo de produto | girar uma peça pequena diante da câmera e fotografar todos os lados | fotos aproveitadas, defeito encontrado |
 | **Testar app ou aparelho** | quem desenvolve software ou hardware | apertar botões e tocar tela com caneta, repetindo mil vezes | toques certos por hora |
-| **Aula de robótica com IA** | cursos INEMA, escolas | o ciclo inteiro (foto → gêmeo → prova → treino → braço) cabe numa mesa | aluno treinando uma tarefa nova |
+| **Aula de robótica com IA** | cursos ARCKHÉ, escolas | o ciclo inteiro (foto → gêmeo → prova → treino → braço) cabe numa mesa | aluno treinando uma tarefa nova |
 
 **Sugestêo para a primeira demo depois da bolinha:** triagem por cor, com 20 peças leves em 3 potes.
 Ela usa a câmera de verdade (Fase 4), mostra que a cor vem da visêo e a posiçêo vem da medida, e dá um

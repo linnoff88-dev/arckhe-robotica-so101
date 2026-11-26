@@ -165,7 +165,7 @@ class Gerador:
         medido (como no Panda) fazia o braço oscilar."""
         m, k = self.m, self.dk
         k.qpos[self.qadr] = self.q_cmd
-        mujoco.mj_kinematics(m, k)
+        mujoco.mj_kARCKHÉtics(m, k)
         mujoco.mj_comPos(m, k)
         jp = np.zeros((3, m.nv)); jr = np.zeros((3, m.nv))
         mujoco.mj_jacSite(m, k, jp, jr, self.tcp)

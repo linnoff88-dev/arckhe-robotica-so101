@@ -1,6 +1,6 @@
 ï»¿# robotica-so101
 
-[![GêÂªmeo do SO-101](guia/assets/banner.jpg)](https://inematds.github.io/robotica-so101/guia/)
+[![GêÂªmeo do SO-101](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -10,10 +10,10 @@
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/robotica-so101/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 GêÂªmeo de simulaêÂ§êÂ£o do braêÂ§o **SO-101** (kit Hiwonder SO-ARM101, LeRobot) e o caminho atêÂ© o braêÂ§o real.
-êâ° a continuaêÂ§êÂ£o do [robotica-real2sim](https://github.com/inematds/robotica-real2sim), que faz o mesmo
+êâ° a continuaêÂ§êÂ£o do [robotica-real2sim](https://github.com/linnoff88-dev/robotica-real2sim), que faz o mesmo
 com um Franka Panda simulado: foto da mesa ê¢â â gêÂªmeo MuJoCo ê¢â â episêÂ³dios ê¢â â plano provado na fêÂ­sica. Aqui
 o gêÂªmeo passa a ser o braêÂ§o que vai estar na mesa de verdade.
 
