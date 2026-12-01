@@ -4,7 +4,7 @@ Pedido do Nei: repo de exercício com 3 atividades para o braço SO-101 do estan
 (1) descobrir algo e fazer (chamar atençêo), (2) ordem de limpeza: o que está fora da caixa vai para a caixa,
 (3) falar com ele e ele obedecer usando a visêo. Implementar e colocar junto no projeto do robô do eventos.
 
-Decisêo de lugar: código em `robotica-so101/exercicios/` (um projeto por robô); página em `ARCKHÉeventos/robot/`.
+Decisêo de lugar: código em `arckhe-robotica-so101/exercicios/` (um projeto por robô); página em `ARCKHÉeventos/robot/`.
 Tudo roda no gêmeo (braço físico nêo chegou; driver dos servos HX ainda [confirmar]).
 
 ## Critérios de pronto (nível 3)
