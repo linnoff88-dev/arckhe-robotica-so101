@@ -1,6 +1,6 @@
 # robotica-so101
 
-[![SO-101 twin](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![SO-101 twin](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-robotica-so101/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ It is a virtual copy (a "twin") of the SO-101 robotic arm, the low-cost 5-joint 
 
 ## 📖 User guide
 
-Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-robotica-so101/guia/en/**
 
 Simulation twin of the **SO-101** arm (Hiwonder SO-ARM101 kit, LeRobot) and the path to the real arm.
 It continues [robotica-real2sim](https://github.com/linnoff88-dev/robotica-real2sim), which does the same
