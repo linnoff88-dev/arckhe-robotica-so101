@@ -17,7 +17,7 @@ Um projeto por robô: o Franka Panda continua em `~/projetos/robotica-real2sim` 
   ainda nêo confirmado para os servos HX.
 - Exercícios do estande (19/10/2026): `exercicios/` — descobrir o intruso, arrumar (ordem de limpeza),
   obedecer (frase/voz). Visêo só por foto da câmera de cima; `./r2s.py descobrir|arrumar|obedecer|visao`.
-  Detalhes e números em `exercicios/README.md`. Página: eventos.ARCKHÉ.pro/robot (seçêo do estande).
+  Detalhes e números em `exercicios/README.md`. Página: eventos.ARCKHÉ AI/robot (seçêo do estande).
 - Rodar: `./instalar.sh`; depois `./r2s.py <comando>`. Teste: `python3 testes/rodar.py`. Sempre `MUJOCO_GL=egl`.
 - Visêo e plano pela assinatura (Codex `gpt-6-astra`/`gpt-6-luna`, Claude). **Nunca** chamar API paga
   (Gemini, OpenRouter...) sem autorizaçêo explícita do dono.

@@ -6,6 +6,6 @@
 4. obedecer --teste → 11/11.
 5. testes/rodar.py → TUDO OK (18 casos).
 6. MP4 em resultados/exercicios/ + cópias leves em guia/assets/ex-*.mp4.
-7. Guia + README PT/EN/ES (97d07b2); eventos.ARCKHÉ.pro/robot#estande PT/EN/ES (ARCKHÉeventos 010eabe).
+7. Guia + README PT/EN/ES (97d07b2); eventos.ARCKHÉ AI/robot#estande PT/EN/ES (ARCKHÉeventos 010eabe).
 Extra: ouvido Piper→Whisper small 6–7/8, medium 7/8.
 Pendente só no mundo real: driver HX, CamReal (calibraçêo), microfone de verdade.

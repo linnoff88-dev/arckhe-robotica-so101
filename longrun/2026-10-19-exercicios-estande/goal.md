@@ -15,4 +15,4 @@ Tudo roda no gêmeo (braço físico nêo chegou; driver dos servos HX ainda [con
 4. `./r2s.py obedecer --teste` → ≥ 9/10 frases fixas com intençêo e execuçêo certas; frase desconhecida → "nêo entendi" e o braço nêo se mexe.
 5. `python3 testes/rodar.py` → TUDO OK, incluindo os testes novos.
 6. 3 MP4 em `resultados/exercicios/`.
-7. Seçêo no guia/README + página `eventos.ARCKHÉ.pro/robot` PT/EN/ES, push nos dois repos.
+7. Seçêo no guia/README + página `eventos.ARCKHÉ AI/robot` PT/EN/ES, push nos dois repos.
