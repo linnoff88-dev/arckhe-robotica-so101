@@ -13,7 +13,7 @@
 Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-robotica-so101/guia/**
 
 Gêmeo de simulação do braço **SO-101** (kit Hiwonder SO-ARM101, LeRobot) e o caminho até o braço real.
-É a continuação do [robotica-real2sim](https://github.com/linnoff88-dev/robotica-real2sim), que faz o mesmo
+É a continuação do [robotica-real2sim](https://github.com/linnoff88-dev/arckhe-robotica-real2sim), que faz o mesmo
 com um Franka Panda simulado: foto da mesa → gêmeo MuJoCo → episódios → plano provado na física. Aqui
 o gêmeo passa a ser o braço que vai estar na mesa de verdade.
 
